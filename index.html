@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PassPad Admin</title>
+<style>
+  :root{
+    --ink:#0f2040;
+    --muted:#5b6b85;
+    --accent:#2563eb;
+    --accent-dark:#1d4ed8;
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --border:#e2e8f2;
+    --danger:#dc2626;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  header{background:var(--ink);color:#fff;padding:18px 20px}
+  header .wrap{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:44px;height:44px;border-radius:11px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:22px;flex:0 0 auto}
+  header h1{font-size:21px;font-weight:700}
+  header p{font-size:13px;color:#b9c6de}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+  section.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,32,64,.05)}
+  section.card h2{font-size:17px;margin-bottom:6px}
+  section.card .sub{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;font-size:14.5px}
+  .facts dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  .facts dd{font-weight:600;margin-bottom:8px}
+  ul.features{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;font-size:14.5px;margin-top:6px}
+  ul.features li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  a.btn,button.btn{display:inline-block;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 16px;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+  a.btn:hover,button.btn:hover{background:var(--accent-dark)}
+  a.btn.ghost,button.btn.ghost{background:#eef2fb;color:var(--ink)}
+  a.btn.ghost:hover,button.btn.ghost:hover{background:#e0e8f8}
+  button.btn.small{padding:5px 11px;font-size:12.5px;border-radius:7px}
+  button.btn.danger{background:#fdecec;color:var(--danger)}
+  button.btn.danger:hover{background:#fadede}
+  form.editor{border:1px dashed var(--border);border-radius:10px;padding:14px;margin-bottom:14px;background:#fafbfe}
+  form.editor label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+  form.editor label:first-child{margin-top:0}
+  form.editor input,form.editor textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:14.5px;font-family:inherit;color:var(--ink);background:#fff}
+  form.editor textarea{min-height:76px;resize:vertical}
+  .form-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .item{border:1px solid var(--border);border-radius:10px;padding:13px 15px;margin-bottom:10px}
+  .item h3{font-size:15px}
+  .item .date{color:var(--muted);font-size:12.5px;margin:2px 0 6px}
+  .item p{font-size:14.5px;white-space:pre-wrap}
+  .item .row-actions{display:flex;gap:8px;margin-top:10px}
+  .empty{color:var(--muted);font-size:14px;padding:10px 0}
+  .note{background:#eef4ff;border:1px solid #d5e3ff;border-radius:10px;padding:12px 14px;font-size:14px;margin-top:10px}
+  footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--muted);font-size:13px}
+  footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">🔐</div>
+    <div>
+      <h1>PassPad Admin</h1>
+      <p>Maintenance panel for the PassPad Android app — public &amp; support presence only.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Overview -->
+  <section class="card" id="overview">
+    <h2>Overview</h2>
+    <p class="sub">App facts as published on Google Play.</p>
+    <dl class="facts">
+      <div><dt>App name</dt><dd>PassPad</dd></div>
+      <div><dt>Package</dt><dd>com.passpad.app</dd></div>
+      <div><dt>Platform</dt><dd>Android (Google Play)</dd></div>
+      <div><dt>Category</dt><dd>Password manager &amp; secure vault</dd></div>
+      <div><dt>Operator</dt><dd>Adbiyas Inc, Queens, New York</dd></div>
+      <div><dt>Backend</dt><dd>None — local-only app</dd></div>
+    </dl>
+    <h3 style="font-size:14.5px;margin-top:14px">Features</h3>
+    <ul class="features">
+      <li>End-to-end encryption</li>
+      <li>Zero-knowledge design</li>
+      <li>Biometric unlock</li>
+      <li>Password generator</li>
+      <li>Offline access</li>
+      <li>Secure notes</li>
+    </ul>
+    <div class="links">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.passpad.app" target="_blank" rel="noopener">Google Play listing</a>
+      <a class="btn ghost" href="https://play.google.com/console" target="_blank" rel="noopener">Play Console</a>
+      <a class="btn ghost" href="privacy.html">Privacy Policy</a>
+      <a class="btn ghost" href="terms.html">Terms of Service</a>
+    </div>
+  </section>
+
+  <!-- Announcements -->
+  <section class="card" id="announcements">
+    <h2>Announcements</h2>
+    <p class="sub">Draft “What’s new” and announcement texts here. Items are saved in this browser only (localStorage) and are not published anywhere automatically.</p>
+    <form class="editor" id="ann-form">
+      <input type="hidden" id="ann-id">
+      <label for="ann-title">Title</label>
+      <input id="ann-title" type="text" required maxlength="120" placeholder="e.g. Version update">
+      <label for="ann-body">Body</label>
+      <textarea id="ann-body" required placeholder="Announcement text…"></textarea>
+      <label for="ann-date">Date</label>
+      <input id="ann-date" type="date" required>
+      <div class="form-actions">
+        <button class="btn" type="submit" id="ann-submit">Add announcement</button>
+        <button class="btn ghost" type="button" id="ann-cancel" style="display:none">Cancel edit</button>
+      </div>
+    </form>
+    <div id="ann-list"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" id="faq">
+    <h2>FAQ</h2>
+    <p class="sub">Draft frequently asked questions and answers for the listing and support replies. Saved in this browser only (localStorage).</p>
+    <form class="editor" id="faq-form">
+      <input type="hidden" id="faq-id">
+      <label for="faq-q">Question</label>
+      <input id="faq-q" type="text" required maxlength="200" placeholder="e.g. What happens if I forget my master password?">
+      <label for="faq-a">Answer</label>
+      <textarea id="faq-a" required placeholder="Answer text…"></textarea>
+      <div class="form-actions">
+        <button class="btn" type="submit" id="faq-submit">Add FAQ</button>
+        <button class="btn ghost" type="button" id="faq-cancel" style="display:none">Cancel edit</button>
+      </div>
+    </form>
+    <div id="faq-list"></div>
+  </section>
+
+  <!-- Support -->
+  <section class="card" id="support">
+    <h2>Support</h2>
+    <p class="sub">How users can get help with PassPad.</p>
+    <p style="font-size:14.5px">Support contact: <strong>info@adbiyas.com</strong></p>
+    <div class="note">
+      PassPad has <strong>no backend and no user accounts</strong>. All vault data is stored only on the
+      user’s own device, encrypted with the user’s master password. We cannot see, recover, or reset
+      a user’s vault or master password — support can only help with app usage questions.
+    </div>
+  </section>
+</main>
+
+<footer>
+  PassPad Admin · Adbiyas Inc, Queens, New York · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  function load(key){
+    try { return JSON.parse(localStorage.getItem(key)) || []; }
+    catch(e){ return []; }
+  }
+  function save(key, items){ localStorage.setItem(key, JSON.stringify(items)); }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  /* ---------- Announcements ---------- */
+  var ANN_KEY = "passpad_admin_announcements";
+  var annForm = document.getElementById("ann-form");
+  var annId = document.getElementById("ann-id");
+  var annTitle = document.getElementById("ann-title");
+  var annBody = document.getElementById("ann-body");
+  var annDate = document.getElementById("ann-date");
+  var annSubmit = document.getElementById("ann-submit");
+  var annCancel = document.getElementById("ann-cancel");
+  var annList = document.getElementById("ann-list");
+
+  function annReset(){
+    annForm.reset();
+    annId.value = "";
+    annDate.value = new Date().toISOString().slice(0,10);
+    annSubmit.textContent = "Add announcement";
+    annCancel.style.display = "none";
+  }
+  function renderAnn(){
+    var items = load(ANN_KEY).slice().sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+    if(!items.length){ annList.innerHTML = '<p class="empty">No announcements yet.</p>'; return; }
+    annList.innerHTML = items.map(function(it){
+      return '<div class="item">' +
+        '<h3>' + esc(it.title) + '</h3>' +
+        '<div class="date">' + esc(it.date) + '</div>' +
+        '<p>' + esc(it.body) + '</p>' +
+        '<div class="row-actions">' +
+          '<button class="btn small ghost" data-ann-edit="' + it.id + '">Edit</button>' +
+          '<button class="btn small danger" data-ann-del="' + it.id + '">Delete</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  annForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var items = load(ANN_KEY);
+    if(annId.value){
+      items = items.map(function(it){
+        return it.id === annId.value
+          ? {id: it.id, title: annTitle.value.trim(), body: annBody.value.trim(), date: annDate.value}
+          : it;
+      });
+    } else {
+      items.push({id: uid(), title: annTitle.value.trim(), body: annBody.value.trim(), date: annDate.value});
+    }
+    save(ANN_KEY, items);
+    annReset(); renderAnn();
+  });
+  annCancel.addEventListener("click", annReset);
+  annList.addEventListener("click", function(e){
+    var editId = e.target.getAttribute("data-ann-edit");
+    var delId = e.target.getAttribute("data-ann-del");
+    var items = load(ANN_KEY);
+    if(editId){
+      var it = items.find(function(x){ return x.id === editId; });
+      if(it){
+        annId.value = it.id; annTitle.value = it.title; annBody.value = it.body; annDate.value = it.date;
+        annSubmit.textContent = "Save changes";
+        annCancel.style.display = "";
+        annTitle.focus();
+      }
+    }
+    if(delId){
+      if(confirm("Delete this announcement?")){
+        save(ANN_KEY, items.filter(function(x){ return x.id !== delId; }));
+        annReset(); renderAnn();
+      }
+    }
+  });
+  annReset(); renderAnn();
+
+  /* ---------- FAQ ---------- */
+  var FAQ_KEY = "passpad_admin_faq";
+  var faqForm = document.getElementById("faq-form");
+  var faqId = document.getElementById("faq-id");
+  var faqQ = document.getElementById("faq-q");
+  var faqA = document.getElementById("faq-a");
+  var faqSubmit = document.getElementById("faq-submit");
+  var faqCancel = document.getElementById("faq-cancel");
+  var faqList = document.getElementById("faq-list");
+
+  function faqReset(){
+    faqForm.reset();
+    faqId.value = "";
+    faqSubmit.textContent = "Add FAQ";
+    faqCancel.style.display = "none";
+  }
+  function renderFaq(){
+    var items = load(FAQ_KEY);
+    if(!items.length){ faqList.innerHTML = '<p class="empty">No FAQ items yet.</p>'; return; }
+    faqList.innerHTML = items.map(function(it){
+      return '<div class="item">' +
+        '<h3>' + esc(it.q) + '</h3>' +
+        '<p>' + esc(it.a) + '</p>' +
+        '<div class="row-actions">' +
+          '<button class="btn small ghost" data-faq-edit="' + it.id + '">Edit</button>' +
+          '<button class="btn small danger" data-faq-del="' + it.id + '">Delete</button>' +
+        '</div></div>';
+    }).join("");
+  }
+  faqForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var items = load(FAQ_KEY);
+    if(faqId.value){
+      items = items.map(function(it){
+        return it.id === faqId.value ? {id: it.id, q: faqQ.value.trim(), a: faqA.value.trim()} : it;
+      });
+    } else {
+      items.push({id: uid(), q: faqQ.value.trim(), a: faqA.value.trim()});
+    }
+    save(FAQ_KEY, items);
+    faqReset(); renderFaq();
+  });
+  faqCancel.addEventListener("click", faqReset);
+  faqList.addEventListener("click", function(e){
+    var editId = e.target.getAttribute("data-faq-edit");
+    var delId = e.target.getAttribute("data-faq-del");
+    var items = load(FAQ_KEY);
+    if(editId){
+      var it = items.find(function(x){ return x.id === editId; });
+      if(it){
+        faqId.value = it.id; faqQ.value = it.q; faqA.value = it.a;
+        faqSubmit.textContent = "Save changes";
+        faqCancel.style.display = "";
+        faqQ.focus();
+      }
+    }
+    if(delId){
+      if(confirm("Delete this FAQ item?")){
+        save(FAQ_KEY, items.filter(function(x){ return x.id !== delId; }));
+        faqReset(); renderFaq();
+      }
+    }
+  });
+  faqReset(); renderFaq();
+})();
+</script>
+</body>
+</html>
